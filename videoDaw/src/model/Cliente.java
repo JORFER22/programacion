@@ -13,6 +13,7 @@ public class Cliente {
     private String direccion;
     private final LocalDate fechaNacimiento;
     private LocalDate fechaBaja;
+
     private Pelicula[] peliculasAlquiladas;
     private int numAlquiladas;
 
@@ -38,34 +39,46 @@ public class Cliente {
     }
 
     public String getDNI() {
+
         return this.DNI;
     }
 
     public String getNombre() {
+
         return this.nombre;
     }
 
     public String getNumSocio() {
+
         return this.numSocio;
     }
 
     public String getDireccion() {
+
         return this.direccion;
     }
 
     public LocalDate getFechaNacimiento() {
+
         return this.fechaNacimiento;
     }
 
     public LocalDate getFechaBaja() {
+
         return this.fechaBaja;
     }
 
+    public int getNumAlquiladas() {
+        return this.numAlquiladas;
+    }
+
     public void setDireccion(String direccion) {
+
         this.direccion = direccion;
     }
 
     public void setFechaBaja(LocalDate fechaBaja) {
+
         this.fechaBaja = fechaBaja;
     }
 

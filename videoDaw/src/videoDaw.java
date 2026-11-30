@@ -48,8 +48,16 @@ public class videoDaw {
         sb.append("Fecha de alta: ").append(this.fechaAlta.format(formatter)).append("\n");
         return super.toString();
     }
-    /*metodo paraalquilar una pelicula*/
-    public boolean
+    /*metodo para alquilar una pelicula*/
+    public boolean alquilarPelicula(Cliente cliente,Pelicula pelicula){
+        boolean resultado = false;
+        if (pelicula.isAlquilada()==false || pelicula.getFechaBaja()==null){
+            if (cliente.getNumAlquiladas() < cliente.getPeliculasAlquiladas().length){
+                cliente.getPeliculasAlquiladas()[cliente.getNumAlquiladas()]=pelicula;
+            }
+        }
+        return resultado;
+    }
 
 /* metodo para ampliar la dimension*/
     public boolean registroCl(Cliente registroCliente){
@@ -81,7 +89,9 @@ public class videoDaw {
 
 
 
+    /*Ampliar dimension del array de cliente */
     private void ampliarDimensionCliente(){
+        /*Aca se crea un auxiliar el cual va a sumar la longitud del array anterior y sumando 100 espacios mas a esa longitud*/
         Cliente [] clAux= new Cliente[this.clientes.length+100];
         for (int i =0 ; i < clientes.length; i++){
             clAux[i]=this.clientes[i];
@@ -89,6 +99,8 @@ public class videoDaw {
         this.clientes=clAux;
     }
 
+
+    /*Ampliar dimension del array de pelicula*/
     private void ampliarDimensionPelicula(){
         Pelicula[] peAux= new Pelicula[this.peliculas.length+100];
         for (int i = 0 ; i < peliculas.length; i++){
