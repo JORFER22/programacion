@@ -82,6 +82,30 @@ public class Cliente {
         this.fechaBaja = fechaBaja;
     }
 
+    public void setNumAlquiladas(int numAlquiladas) {
+        this.numAlquiladas = numAlquiladas;
+    }
+
+    public boolean alquilerPelicula (Pelicula pelicula, Cliente cliente){
+        boolean resultado= false;
+        if (pelicula !=null || cliente != null){
+            if (pelicula.getFechaBaja()==null || pelicula.isAlquilada()==false){
+                peliculasAlquiladas[numAlquiladas]=pelicula;
+                numAlquiladas++;
+                resultado=true;
+            }
+        }
+        return resultado;
+    }
+
+
+    private void ampliarPeliculasAlquiladas(){
+        Pelicula[] aux=new Pelicula[this.peliculasAlquiladas.length+10];
+        for (int i = 0; i < peliculasAlquiladas.length; i++) {
+           aux[i]=this.peliculasAlquiladas[i];
+        }
+        this.peliculasAlquiladas=aux;
+    }
 
     @Override
     public String toString() {

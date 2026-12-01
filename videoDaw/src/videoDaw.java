@@ -2,6 +2,7 @@ import model.Cliente;
 import model.Pelicula;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class videoDaw {
@@ -49,27 +50,50 @@ public class videoDaw {
         return super.toString();
     }
     /*metodo para alquilar una pelicula*/
-    public boolean alquilarPelicula(Cliente cliente,Pelicula pelicula){
+    public boolean alquilar(Cliente cliente,Pelicula pelicula){
         boolean resultado = false;
-        if (pelicula.isAlquilada()==false || pelicula.getFechaBaja()==null){
-            if (cliente.getNumAlquiladas() < cliente.getPeliculasAlquiladas().length){
-                cliente.getPeliculasAlquiladas()[cliente.getNumAlquiladas()]=pelicula;
+        if (cliente.alquilerPelicula(pelicula, cliente)== true){
+            pelicula.setFechaAlquiler(LocalDateTime.now());
+            pelicula.setAlquilada(true);
+            resultado=true;
+        }
+        return resultado;
+    }
+
+    /*metodo para devolver una pelicula */
+    public boolean devolverPelicula(Cliente cliente,Pelicula pelicula) {
+        boolean resultado = false;
+        for (int i = 0; i < cliente.getPeliculasAlquiladas().length; i++) {
+            if (cliente.getPeliculasAlquiladas()[i] == pelicula) {
+                if (pelicula.isAlquilada() == true) {
+                    pelicula.setAlquilada(false);
+                    pelicula.setFechaAlquiler(null);
+                    resultado = true;
+                }
+
             }
         }
         return resultado;
     }
 
+
 /* metodo para ampliar la dimension*/
     public boolean registroCl(Cliente registroCliente){
         boolean resultado= false;
-        if(this.numClientes<this.clientes.length){
-            this.clientes[numClientes]=registroCliente;
-            numClientes++;
-        }else if (this.numClientes>=this.clientes.length){
-            this.ampliarDimensionCliente();
-            this.clientes[numClientes]=registroCliente;
-            numClientes++;
+        for (int i =0; i<clientes.length; i++){
+            if (clientes)
+            if(this.numClientes<this.clientes.length){
+                this.clientes[numClientes]=registroCliente;
+                numClientes++;
+                resultado=true;
+            }else if (this.numClientes>=this.clientes.length){
+                this.ampliarDimensionCliente();
+                this.clientes[numClientes]=registroCliente;
+                numClientes++;
+                resultado=true;
+            }
         }
+
         return resultado;
     }
 
@@ -79,10 +103,12 @@ public class videoDaw {
         if (this.numPeliculas<this.peliculas.length){
             this.peliculas[numPeliculas]=registroPelicula;
             numPeliculas++;
+            resultado=true;
         }else if (this.numPeliculas>=this.peliculas.length){
-         ampliarDimensionPelicula();
-         this.peliculas[numPeliculas]=registroPelicula;
-         numPeliculas++;
+             ampliarDimensionPelicula();
+             this.peliculas[numPeliculas]=registroPelicula;
+             numPeliculas++;
+             resultado=true;
         }
         return resultado;
     }
