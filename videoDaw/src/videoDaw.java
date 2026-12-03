@@ -81,7 +81,6 @@ public class videoDaw {
     public boolean registroCl(Cliente registroCliente){
         boolean resultado= false;
         for (int i =0; i<clientes.length; i++){
-            if (clientes)
             if(this.numClientes<this.clientes.length){
                 this.clientes[numClientes]=registroCliente;
                 numClientes++;
